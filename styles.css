@@ -224,9 +224,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: saturate(150%) blur(14px);
-  backdrop-filter: saturate(150%) blur(14px);
+  background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid var(--line);
   transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
@@ -1224,6 +1222,7 @@ section[id] { scroll-margin-top: 92px; }
   color: rgba(226, 232, 240, 0.5);
   letter-spacing: -0.025em;
   max-width: 34ch;
+  word-break: keep-all;
 }
 .footer__nav {
   display: grid;
@@ -1335,7 +1334,7 @@ section[id] { scroll-margin-top: 92px; }
 }
 
 @media (max-width: 720px) {
-  .topbar__right { display: none; }
+  .topbar p.topbar__right { display: none; }
   .topbar__inner { justify-content: center; }
   .hero__title { font-size: clamp(2.1rem, 10.2vw, 2.9rem); }
   .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
