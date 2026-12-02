@@ -67,7 +67,7 @@
   }
 
   /* Scroll spy for navigation */
-  var sections = ['about', 'business', 'credential', 'membership', 'visit']
+  var sections = ['about', 'business', 'credential', 'organization', 'membership', 'visit']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
