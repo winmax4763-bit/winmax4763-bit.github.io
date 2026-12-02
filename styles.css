@@ -1177,15 +1177,13 @@ section[id] { scroll-margin-top: 92px; }
   content: "";
   position: absolute;
   top: 0;
-  left: 50%;
+  left: calc(-1 * var(--org-gap));
   right: calc(-1 * var(--org-gap));
   height: 1px;
   background: var(--org-line);
 }
-.org__connect-arm--end::after {
-  left: calc(-1 * var(--org-gap));
-  right: 50%;
-}
+.org__connect-arm--start::after { left: 50%; }
+.org__connect-arm--end::after { right: 50%; }
 
 .org-node {
   position: relative;
