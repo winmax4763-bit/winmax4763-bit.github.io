@@ -13,7 +13,7 @@ Korea Beauty Arts Promotion Association — 공식 홈페이지 정적 웹 패�
 | `logo.png` | 협회 공식 로고(투명 PNG, 512×512) — 헤더·푸터·히어로 인장에 사용 |
 | `favicon.png` | 브라우저 탭 아이콘(투명 PNG, 128×128) |
 
-외부 의존성은 Google Fonts(Noto Sans KR, Noto Serif KR, Cormorant Garamond) 하나뿐입니다.
+외부 의존성은 Google Fonts(Inter, Noto Sans KR, Noto Serif KR) 하나뿐입니다.
 로고·파비콘 외의 이미지는 모두 페이지 안의 SVG/CSS로 그려서 이미지 파일이 없습니다.
 
 ## 무료 호스팅에 올리기
@@ -36,7 +36,7 @@ Korea Beauty Arts Promotion Association — 공식 홈페이지 정적 웹 패�
 - 회원가입 링크(네이버 폼): `index.html` 안의 `https://naver.me/Fc6DTe6p` — 모두 같은 주소로 연결되어 있습니다.
 - 이메일: `myljb@naver.com`
 - 주사무소: `부산광역시 기장군 일광읍 해빛6로 85-16, 2층 202호`
-- 색상: `styles.css` 맨 위 `:root`의 `--ivory`, `--charcoal`, `--gold` 값
+- 색상: `styles.css` 맨 위 `:root`의 `--ink-800`(딥 잉크 네이비), `--cobalt`(코발트 블루), `--paper`/`--off`(화이트·쿨 오프화이트), `--line`(헤어라인) 값
 
 ## 현재 상태에 대한 안내
 
