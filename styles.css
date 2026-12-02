@@ -197,7 +197,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .site-header.is-scrolled .site-header__inner { height: 68px; }
 
 .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; position: relative; z-index: 95; }
-.brand__mark { width: 34px; height: 34px; color: var(--gold-deep); flex-shrink: 0; }
+.brand__mark { width: 38px; height: 38px; flex-shrink: 0; object-fit: contain; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand__text strong {
   font-family: var(--serif);
@@ -475,6 +475,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 500;
   fill: var(--charcoal);
 }
+.seal__logo { pointer-events: none; }
 @keyframes sealSpin { to { transform: rotate(360deg); } }
 
 .hero__ticker {
@@ -1029,7 +1030,13 @@ section[id] { scroll-margin-top: 92px; }
   padding-bottom: 44px;
   border-bottom: 1px solid rgba(250, 247, 242, 0.12);
 }
-.brand--footer .brand__mark { color: var(--gold); }
+.brand--footer .brand__mark {
+  width: 52px; height: 52px;
+  padding: 8px;
+  background: var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(250, 247, 242, 0.14);
+}
 .brand--footer .brand__text strong { color: var(--ivory); }
 .brand--footer .brand__text em { color: rgba(250, 247, 242, 0.4); }
 .footer__desc {

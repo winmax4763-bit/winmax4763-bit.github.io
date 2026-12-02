@@ -10,9 +10,11 @@ Korea Beauty Arts Promotion Association — 공식 홈페이지 정적 웹 패�
 | `index.html` | 전체 페이지 (모든 섹션) |
 | `styles.css` | 디자인·반응형 스타일 |
 | `script.js` | 스크롤 헤더, 모바일 메뉴, 섹션 페이드인, 내비게이션 활성 표시 |
+| `logo.png` | 협회 공식 로고(투명 PNG, 512×512) — 헤더·푸터·히어로 인장에 사용 |
+| `favicon.png` | 브라우저 탭 아이콘(투명 PNG, 128×128) |
 
 외부 의존성은 Google Fonts(Noto Sans KR, Noto Serif KR, Cormorant Garamond) 하나뿐입니다.
-이미지는 모두 페이지 안의 SVG/CSS로 그려서 이미지 파일이 없습니다.
+로고·파비콘 외의 이미지는 모두 페이지 안의 SVG/CSS로 그려서 이미지 파일이 없습니다.
 
 ## 무료 호스팅에 올리기
 
