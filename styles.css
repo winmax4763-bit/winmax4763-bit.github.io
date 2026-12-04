@@ -1580,7 +1580,7 @@ section[id] { scroll-margin-top: 92px; }
   letter-spacing: 0.02em;
   color: rgba(226, 232, 240, 0.38);
 }
-.footer__meta { color: rgba(226, 232, 240, 0.28); }
+.footer__meta { color: rgba(226, 232, 240, 0.62); letter-spacing: 0.03em; }
 
 /* ---------- Reveal ---------- */
 .js .reveal {
