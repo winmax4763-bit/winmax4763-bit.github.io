@@ -1481,6 +1481,13 @@ section[id] { scroll-margin-top: 92px; }
   transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 .info__row dd a:hover { color: var(--cobalt); border-color: var(--cobalt); }
+.info__note {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--body);
+  letter-spacing: 0.01em;
+}
 .visit__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .visit__map {
