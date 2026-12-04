@@ -42,6 +42,7 @@ Korea Beauty Arts Promotion Association — 공식 홈페이지 정적 웹 패�
 | `index.html` | `<link rel="canonical" href="https://kbapa.kr/">`, `og:url`·`og:image`를 `https://kbapa.kr/...`로, `description`·`keywords`·`robots`·twitter 카드, Organization·WebSite 구조화 데이터(JSON-LD) |
 | `CNAME` | `kbapa.kr` — **지우면 도메인 연결이 끊깁니다.** |
 | `googleeaad7f1ad687bffa.html` | Google Search Console 소유 확인 파일 — **지우면 구글 소유 확인이 해제됩니다.** |
+| `index.html`의 `<meta name="naver-site-verification">` | 네이버 서치어드바이저 소유 확인 메타태그 — **지우면 네이버 소유 확인이 해제됩니다.** |
 
 검색 등록 상태는 `SEO_등록_기록.md`를 봅니다. 도메인은 비아웹(viaweb)에서 등록했고, DNS는 A레코드 4개(GitHub Pages) + `www` CNAME 방식입니다.
 
