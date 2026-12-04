@@ -31,6 +31,20 @@ Korea Beauty Arts Promotion Association — 공식 홈페이지 정적 웹 패�
 
 두 방법 모두 `index.html`이 최상위에 있어야 첫 화면으로 열립니다.
 
+## 검색엔진 최적화(SEO) — 2026-12-04
+
+도메인 `https://kbapa.kr/` 기준으로 아래를 넣어 두었습니다.
+
+| 파일·설정 | 내용 |
+|---|---|
+| `robots.txt` | `User-agent: *`, `Googlebot`, `Yeti` 모두 `Allow: /`, `Sitemap: https://kbapa.kr/sitemap.xml` |
+| `sitemap.xml` | `https://kbapa.kr/` 1개 URL (lastmod 2026-12-04, priority 1.0) |
+| `index.html` | `<link rel="canonical" href="https://kbapa.kr/">`, `og:url`·`og:image`를 `https://kbapa.kr/...`로, `description`·`keywords`·`robots`·twitter 카드, Organization·WebSite 구조화 데이터(JSON-LD) |
+| `CNAME` | `kbapa.kr` — **지우면 도메인 연결이 끊깁니다.** |
+| `googleeaad7f1ad687bffa.html` | Google Search Console 소유 확인 파일 — **지우면 구글 소유 확인이 해제됩니다.** |
+
+검색 등록 상태는 `SEO_등록_기록.md`를 봅니다. 도메인은 비아웹(viaweb)에서 등록했고, DNS는 A레코드 4개(GitHub Pages) + `www` CNAME 방식입니다.
+
 ## 자주 바꾸는 값
 
 - 회원가입 링크(네이버 폼): `index.html` 안의 `https://naver.me/Fc6DTe6p` — 모두 같은 주소로 연결되어 있습니다.
