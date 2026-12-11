@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>preview</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #c9d1dd; }
+  iframe { display: block; margin: 0 auto; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<iframe id="f" title="preview"></iframe>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var w = parseInt(p.get('w') || '390', 10);
+    var h = parseInt(p.get('h') || '844', 10);
+    var s = p.get('s') || '';
+    var y = parseFloat(p.get('y') || '0');
+    var f = document.getElementById('f');
+    f.style.width = w + 'px';
+    f.style.height = h + 'px';
+    f.addEventListener('load', function () {
+      if (y) { try { f.contentWindow.scrollTo(0, y); } catch (e) {} }
+    });
+    f.src = 'https://kbapa.kr/' + (s ? '#' + s : '');
+  })();
+</script>
+</body>
+</html>
