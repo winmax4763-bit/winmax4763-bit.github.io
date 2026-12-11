@@ -2131,10 +2131,11 @@ section[id] { scroll-margin-top: 92px; }
   .apply-row { grid-template-columns: 1fr; }
   .apply-checks { grid-template-columns: 1fr; }
   .apply-address__row { grid-template-columns: minmax(0, 1fr) auto; }
-  .apply-input--zip { grid-column: 1 / 2; max-width: 132px; }
-  .apply-address__row #roadAddress { grid-column: 1 / 2; }
-  .apply-addrbtn { grid-column: 2 / 3; grid-row: 1 / 3; align-self: stretch; }
+  .apply-input--zip { grid-column: 1 / 2; grid-row: 1 / 2; max-width: 132px; }
+  .apply-address__row #roadAddress { grid-column: 1 / -1; grid-row: 2 / 3; }
+  .apply-addrbtn { grid-column: 2 / 3; grid-row: 1 / 2; align-self: stretch; height: auto; }
   .apply-postcode__body { height: 380px; }
+  .apply-consent__body { max-height: 230px; }
   .apply__panel { padding: 24px 18px 28px; }
   .apply-consent { padding: 16px 14px; }
   .apply-consent__body dl > div { grid-template-columns: 1fr; gap: 0; }
