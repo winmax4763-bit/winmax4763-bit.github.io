@@ -34,8 +34,42 @@
       document.body.style.overflow = open ? 'hidden' : '';
     });
 
+    /* 메뉴에서 섹션으로 이동 — 드로어를 닫은 뒤 직접 스크롤한다.
+       body { overflow: hidden } 상태에서 해시 기본 동작은 모바일 브라우저가
+       무시하므로, 닫기를 먼저 끝내고 좌표로 옮긴 뒤 주소만 갱신한다. */
     navLinks.forEach(function (link) {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href') || '';
+
+        if (href.charAt(0) !== '#') {
+          closeMenu();
+          return;
+        }
+
+        var target = href.length > 1 ? document.getElementById(href.slice(1)) : null;
+        if (!target) {
+          closeMenu();
+          return;
+        }
+
+        e.preventDefault();
+        closeMenu();
+
+        var headerOffset = header ? header.getBoundingClientRect().height : 0;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset - 8;
+        if (top < 0) top = 0;
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        window.requestAnimationFrame(function () {
+          window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', href);
+          } else {
+            window.location.hash = href;
+          }
+        });
+      });
     });
 
     document.addEventListener('keydown', function (e) {
