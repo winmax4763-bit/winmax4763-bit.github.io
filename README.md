@@ -57,6 +57,7 @@ Korea Beauty Arts Promotion Association — 공식 홈페이지 정적 웹 패�
 - 이메일: `myljb@naver.com`
 - 주사무소: `부산광역시 기장군 일광읍 해빛6로 85-16, 2층 202호`
 - 색상: `styles.css` 맨 위 `:root`의 `--ink-800`(딥 잉크 네이비), `--cobalt`(코발트 블루), `--paper`/`--off`(화이트·쿨 오프화이트), `--line`(헤어라인) 값
+- 캐시 버스팅: `index.html`의 `<link ... href="styles.css?v=20261212">`·`<script ... src="script.js?v=20261212">`처럼 버전 쿼리가 붙어 있습니다. GitHub Pages가 CSS·JS를 10분 캐시하므로, **`styles.css`나 `script.js`를 고쳐 올릴 때는 두 곳의 `?v=` 값을 같은 날짜·번호로 올려 주세요**(예: `?v=20261220`). 값을 올리지 않으면 방문자 브라우저가 예전 파일을 계속 씁니다. `index.html` 자체도 10분 캐시되므로 반영 확인은 새로고침 후 최대 10분 뒤에 합니다.
 
 ## 현재 상태에 대한 안내
 
