@@ -1663,9 +1663,14 @@ section[id] { scroll-margin-top: 92px; }
   border: 1px solid var(--line-strong);
   padding: 5px 10px;
   cursor: pointer;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .apply-postcode__close:hover { border-color: var(--ink-800); }
 .apply-postcode__body { height: 430px; background: #FFFFFF; }
+@media (max-width: 520px) {
+  .apply-postcode__hint { display: none; }
+}
 .apply-postcode__body iframe { display: block; width: 100% !important; height: 100% !important; border: 0; }
 
 .apply-checks {
