@@ -67,14 +67,16 @@
   }
 
   /* Scroll spy for navigation */
-  var sections = ['about', 'business', 'credential', 'organization', 'membership', 'visit']
+  var sections = ['about', 'business', 'credential', 'certifications', 'news', 'resources', 'organization', 'membership', 'faq', 'visit']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
   var setActive = function (id) {
+    var alias = { credential: 'certifications' };
+    var target = alias[id] || id;
     navLinks.forEach(function (link) {
       var href = link.getAttribute('href') || '';
-      link.classList.toggle('is-active', href === '#' + id);
+      link.classList.toggle('is-active', href === '#' + target);
     });
   };
 
