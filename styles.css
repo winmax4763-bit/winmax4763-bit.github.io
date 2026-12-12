@@ -2487,3 +2487,177 @@ section[id] { scroll-margin-top: 92px; }
   .res__icon { grid-row: 1 / 3; }
   .faq__item summary { font-size: 13.4px; }
 }
+
+/* ==========================================================================
+   활동 갤러리 · 학교·기관 문의 · 모바일 빠른 이동 바 (2026. 12. 12 추가)
+   ========================================================================== */
+
+/* ---------- Nav (메뉴 항목 2개 증가에 맞춘 간격) ---------- */
+@media (min-width: 941px) {
+  .nav__list { gap: clamp(11px, 1.25vw, 20px); }
+  .nav__list a { font-size: 12.6px; }
+}
+@media (min-width: 941px) and (max-width: 1180px) {
+  .nav__list { gap: 10px; }
+  .nav__list a { font-size: 12.1px; }
+}
+
+/* ---------- 자료실 2단 구성 ---------- */
+.res-groups { align-items: start; }
+.res-col { display: grid; gap: clamp(30px, 4vw, 44px); align-content: start; }
+
+/* ---------- 활동 갤러리 ---------- */
+.acts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 2.2vw, 26px);
+}
+.act {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.act:hover {
+  transform: translateY(-3px);
+  border-color: rgba(10, 77, 222, 0.28);
+  box-shadow: 0 40px 70px -56px rgba(15, 23, 42, 0.45);
+}
+.act__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--mist);
+  color: var(--body-2);
+}
+.act__media img { width: 100%; height: 100%; object-fit: cover; }
+.act__media--pending { background-image: repeating-linear-gradient(135deg, #F4F7FB 0 12px, #EDF2F8 12px 24px); }
+.act__media-icon {
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: #8595AB;
+}
+.act__media-icon svg { width: 24px; height: 24px; }
+.act__media-text {
+  padding: 0 16px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #7A8AA1;
+  text-align: center;
+  word-break: keep-all;
+}
+.act__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: clamp(18px, 2vw, 24px);
+}
+.act__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.act__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: var(--latin);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--body);
+  border: 1px solid var(--line-strong);
+  border-radius: 100px;
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+.act__badge--place { font-family: var(--sans); color: var(--body-2); }
+.act__badge--open { font-family: var(--sans); color: var(--cobalt); border-color: rgba(10, 77, 222, 0.32); background: var(--cobalt-050); }
+.act__title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  color: var(--ink-800);
+  word-break: keep-all;
+}
+.act__desc { font-size: 13px; line-height: 1.85; color: var(--body); word-break: keep-all; }
+.act__meta {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.act__meta > div { display: flex; gap: 10px; font-size: 11.7px; line-height: 1.6; }
+.act__meta dt { flex: 0 0 34px; color: var(--body-2); }
+.act__meta dd { color: var(--text-soft); word-break: keep-all; }
+.act__link { margin-top: 2px; font-size: 12.5px; }
+.acts__note {
+  margin-top: clamp(24px, 3vw, 36px);
+  font-size: 11.8px;
+  line-height: 1.8;
+  color: var(--body-2);
+  word-break: keep-all;
+}
+.acts__note a { color: var(--cobalt); border-bottom: 1px solid rgba(10, 77, 222, 0.35); }
+.card__link { margin-top: 14px; font-size: 12.8px; align-self: flex-start; }
+
+/* ---------- 학교·기관 특강 · MOU 문의 ---------- */
+#inquiry .apply__facts dd { white-space: normal; }
+#inquiry .apply__facts a,
+#inquiry .apply__privacy a { color: var(--cobalt); border-bottom: 1px solid rgba(10, 77, 222, 0.28); }
+#inquiry .apply-textarea { min-height: 124px; }
+#inquiry .apply-consent__body { max-height: none; }
+
+/* ---------- 모바일 빠른 이동 바 ---------- */
+.quickbar { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .quickbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 8px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -14px 34px -26px rgba(15, 23, 42, 0.5);
+  }
+  .quickbar__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 48px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink-800);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .quickbar__btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+  .quickbar__btn--primary { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+  .quickbar__btn:active { transform: translateY(1px); }
+}
+@media (max-width: 360px) {
+  .quickbar__btn { font-size: 12px; }
+  .quickbar__btn svg { display: none; }
+}

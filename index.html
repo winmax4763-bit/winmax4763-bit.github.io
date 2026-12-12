@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261212">
+<link rel="stylesheet" href="styles.css?v=20261212c">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -97,10 +97,12 @@
         <li><a href="#business">주요 사업</a></li>
         <li><a href="#certifications">민간자격</a></li>
         <li><a href="#news">소식</a></li>
+        <li><a href="#activities">활동 갤러리</a></li>
         <li><a href="#resources">자료실</a></li>
         <li><a href="#organization">조직도</a></li>
         <li><a href="#membership">회원 안내</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="#inquiry">특강 문의</a></li>
         <li><a href="#visit">오시는 길</a></li>
       </ul>
       <div class="nav__foot">
@@ -420,6 +422,9 @@
             <li>회원 참여형 재능기부 프로그램</li>
             <li>대학·기업·지자체 협력 사업</li>
           </ul>
+          <a class="textlink card__link" href="#inquiry">찾아가는 미용봉사·특강 문의하기
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
         </article>
       </div>
     </div>
@@ -635,6 +640,14 @@
         <article class="news__item">
           <time class="news__date" datetime="2026-12-12">2026. 12. 12</time>
           <div class="news__body">
+            <span class="news__tag">학교 · 기관</span>
+            <h3>학교·기관 대상 AI 뷰티 특강 제안서·꿈길 진로체험 운영계획서 공개</h3>
+            <p>특성화고·중·고교·대학에 보낼 수 있는 특강 제안서(6쪽)와 꿈길 체험처 등록·학교 제출용 운영계획서(3쪽)를 자료실에 올렸습니다. 특강·산학협력(MOU)·찾아가는 미용봉사 문의는 홈페이지 문의서로 받습니다.</p>
+          </div>
+        </article>
+        <article class="news__item">
+          <time class="news__date" datetime="2026-12-12">2026. 12. 12</time>
+          <div class="news__body">
             <span class="news__tag">자격</span>
             <h3>민간자격 2종 추가 — 메이크업케어리스트·AI뷰티숏폼크리에이터</h3>
             <p>기존 5종에 퍼스널 이미지·데일리 메이크업 상담을 다루는 메이크업케어리스트와 생성형 AI 뷰티 숏폼 제작을 다루는 AI뷰티숏폼크리에이터를 더해 7종으로 정리했습니다. 등급·수수료·검정기준은 기존 5종과 같습니다.</p>
@@ -669,21 +682,96 @@
     </div>
   </section>
 
+  <!-- ACTIVITIES -->
+  <section class="section" id="activities">
+    <div class="container">
+      <div class="section__head section__head--split reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">06</span><span class="eyebrow__rule"></span>활동 갤러리</p>
+          <h2 class="section__title">미용봉사와 교육기부,<br>기록으로 쌓습니다</h2>
+        </div>
+        <p class="section__lead">
+          미용봉사·교육기부·협회 행사는 사진과 함께 날짜·장소·참여 인원·활동 내용을 이 자리에 쌓습니다.
+          비영리민간단체 등록에 필요한 1년 공익활동 실적 자료로도 함께 씁니다.
+          <span class="source">사진과 확인서가 확보된 활동부터 사실대로 올립니다</span>
+        </p>
+      </div>
+
+      <!-- 활동 카드 추가 방법
+           1) 아래 <article class="act"> 카드 하나를 복사합니다.
+           2) 카드의 날짜 · 장소 · 제목 · 요약 · 참여 인원 · 기관을 실제 내용으로 바꿉니다.
+           3) .act__media 안의 자리표시(<span class="act__media-text">…</span>)와 아이콘을 실제 사진으로 교체합니다.
+              <img src="images/activities/2026-12-20-봉사.jpg" alt="활동 설명" loading="lazy">
+           4) 사진 · 확인서가 없는 활동은 .act__media--pending 자리표시를 그대로 두고 실적으로 올리지 않습니다. -->
+      <div class="acts reveal">
+        <article class="act">
+          <div class="act__media act__media--pending">
+            <span class="act__media-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="4.5" y="7.5" width="23" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="13.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 21.5l6.6-5.4 5 4.2 4.4-3.4 7 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="act__media-text">행사 사진 · 순차 아카이빙 예정</span>
+          </div>
+          <div class="act__body">
+            <p class="act__badges">
+              <span class="act__badge"><time datetime="2026-12-02">2026. 12. 02</time></span>
+              <span class="act__badge act__badge--place">부산 기장군 일광읍</span>
+            </p>
+            <h3 class="act__title">협회 창립 · 정관 승인</h3>
+            <p class="act__desc">창립총회에서 정관을 승인하고 회장·이사·감사를 선임했습니다. 12월 4일 금정세무서에서 고유번호증(141-80-21841)을 발급받아 비영리 임의단체로 출범했습니다.</p>
+            <dl class="act__meta">
+              <div><dt>참여</dt><dd>창립총회 참석자</dd></div>
+              <div><dt>구분</dt><dd>협회 행사</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="act act--open">
+          <div class="act__media act__media--pending">
+            <span class="act__media-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 26s-9-5.4-9-11.3A4.7 4.7 0 0116 11.3a4.7 4.7 0 019 3.4C25 20.6 16 26 16 26z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M16 11.3v14.7" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/></svg>
+            </span>
+            <span class="act__media-text">봉사 사진 · 확인서 순차 아카이빙 예정</span>
+          </div>
+          <div class="act__body">
+            <p class="act__badges">
+              <span class="act__badge">2026. 12. ~</span>
+              <span class="act__badge act__badge--open">모집 중</span>
+            </p>
+            <h3 class="act__title">미용봉사 · 교육기부 연계 기관 모집</h3>
+            <p class="act__desc">미용봉사와 교육기부를 함께할 학교·기관·단체를 찾고 있습니다. 진행한 활동은 사진과 확인서가 확보된 대로 이 갤러리에 차곡차곡 아카이빙합니다.</p>
+            <dl class="act__meta">
+              <div><dt>대상</dt><dd>학교 · 기관 · 단체</dd></div>
+              <div><dt>진행</dt><dd>봉사 사진 · 확인서 순차 아카이빙 예정</dd></div>
+            </dl>
+            <a class="textlink act__link" href="#inquiry">기관 제안 · 문의하기
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="acts__note reveal">
+        사진과 확인서가 도착하는 대로 카드를 하나씩 더합니다. 활동 기록을 함께할 기관은 <a href="#inquiry">특강·봉사 문의</a>로 알려 주세요.
+      </p>
+    </div>
+  </section>
+
   <!-- RESOURCES -->
   <section class="section" id="resources">
     <div class="container">
       <div class="section__head section__head--split reveal">
         <div>
-          <p class="eyebrow"><span class="eyebrow__num">06</span><span class="eyebrow__rule"></span>자료실</p>
+          <p class="eyebrow"><span class="eyebrow__num">07</span><span class="eyebrow__rule"></span>자료실</p>
           <h2 class="section__title">협회의 기준을<br>문서로 확인하세요</h2>
         </div>
         <p class="section__lead">
-          정관과 민간자격 7종 관리·운영규정, 회원가입 안내를 PDF로 올려 두었습니다.
+          정관과 민간자격 7종 관리·운영규정, 회원가입 안내, 학교·기관 특강 제안서를 PDF로 올려 두었습니다.
           눌러서 바로 보거나 내려받을 수 있습니다.
         </p>
       </div>
 
       <div class="res-groups reveal">
+        <div class="res-col">
         <div class="res-group">
           <h3 class="res-group__title">협회 · 회원</h3>
           <ul class="res-list">
@@ -711,6 +799,28 @@
           </ul>
         </div>
 
+        <div class="res-group" id="resources-school">
+          <h3 class="res-group__title">학교 · 기관 협력</h3>
+          <ul class="res-list">
+            <li>
+              <a class="res" href="docs/kbapa-school-mou-proposal.pdf" type="application/pdf" download="한국미용예술진흥협회_학교_산학협력_및_AI뷰티특강_제안서.pdf">
+                <span class="res__name">학교 산학협력 및 AI 뷰티 특강 제안서<em>특강 3종 구성 · 강사진 · 운영 방식·비용 · 산학협력(MOU) 절차</em></span>
+                <span class="res__meta">PDF · 6쪽 · 600KB</span>
+                <span class="res__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v8m0 0L4.6 6.6M8 10l3.4-3.4M3 13h10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="res" href="docs/kbapa-ggoomgil-plan.pdf" type="application/pdf" download="한국미용예술진흥협회_꿈길_진로체험_프로그램_운영계획서.pdf">
+                <span class="res__name">꿈길 진로체험 프로그램 운영계획서<em>체험처 정보 · 모듈 A·B 커리큘럼 · 안전관리 · 실적 관리</em></span>
+                <span class="res__meta">PDF · 3쪽 · 544KB</span>
+                <span class="res__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v8m0 0L4.6 6.6M8 10l3.4-3.4M3 13h10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        </div>
+
+        <div class="res-col">
         <div class="res-group">
           <h3 class="res-group__title">민간자격 관리·운영규정</h3>
           <ul class="res-list">
@@ -765,6 +875,7 @@
             </li>
           </ul>
         </div>
+        </div>
       </div>
 
       <p class="res-note reveal">자료실에는 개인정보가 없는 공개 문서만 올립니다. 회원명부·발기인 명부·신분증 사본처럼 개인정보가 담긴 서류는 공개하지 않습니다.</p>
@@ -776,7 +887,7 @@
     <div class="container">
       <div class="section__head section__head--split reveal">
         <div>
-          <p class="eyebrow"><span class="eyebrow__num">07</span><span class="eyebrow__rule"></span>조직과 사람</p>
+          <p class="eyebrow"><span class="eyebrow__num">08</span><span class="eyebrow__rule"></span>조직과 사람</p>
           <h2 class="section__title">총회에서 시작해<br><span class="serif-accent">현장의 분과</span>에서 완성됩니다</h2>
         </div>
         <p class="section__lead">
@@ -929,7 +1040,7 @@
   <section class="section section--tint" id="membership">
     <div class="container">
       <div class="section__head reveal">
-          <p class="eyebrow"><span class="eyebrow__num">08</span><span class="eyebrow__rule"></span>회원 안내</p>
+          <p class="eyebrow"><span class="eyebrow__num">09</span><span class="eyebrow__rule"></span>회원 안내</p>
         <h2 class="section__title">함께하는 사람들이<br>협회의 기준입니다</h2>
       </div>
 
@@ -1002,7 +1113,7 @@
     <div class="container">
       <div class="section__head section__head--split reveal">
         <div>
-          <p class="eyebrow"><span class="eyebrow__num">09</span><span class="eyebrow__rule"></span>자주 묻는 질문</p>
+          <p class="eyebrow"><span class="eyebrow__num">10</span><span class="eyebrow__rule"></span>자주 묻는 질문</p>
           <h2 class="section__title">가입과 자격에 대해<br>자주 받는 질문</h2>
         </div>
         <p class="section__lead">
@@ -1069,12 +1180,140 @@
     </div>
   </section>
 
+  <!-- INQUIRY (학교 · 기관 특강 · MOU) -->
+  <section class="section section--tint" id="inquiry">
+    <div class="container">
+      <div class="apply">
+        <div class="apply__intro reveal">
+          <p class="eyebrow"><span class="eyebrow__num">11</span><span class="eyebrow__rule"></span>학교 · 기관 특강 · MOU 문의</p>
+          <h2 class="section__title">학교 · 기관의<br><span class="serif-accent">특강과 협력</span></h2>
+          <p class="section__lead">
+            AI 뷰티특강, 꿈길 진로체험, 산학협력(MOU), 찾아가는 미용봉사를 문의해 주세요.
+            아래 문의서를 보내 주시면 협회 담당자가 내용을 확인해 회신드립니다.
+          </p>
+
+          <dl class="apply__facts">
+            <div class="apply__fact"><dt>문의 대상</dt><dd>학교 · 기관 · 단체</dd></div>
+            <div class="apply__fact"><dt>문의 유형</dt><dd>특강 · 진로체험 · MOU · 봉사</dd></div>
+            <div class="apply__fact"><dt>제안서 · 계획서</dt><dd><a href="#resources-school">자료실 PDF 2종</a></dd></div>
+            <div class="apply__fact"><dt>회신</dt><dd>이메일 · 연락처로 회신</dd></div>
+          </dl>
+
+          <p class="apply__privacy">
+            제안서와 운영계획서는 자료실에서 먼저 내려받아 검토하실 수 있습니다.
+            문의는 <a href="mailto:myljb@naver.com">myljb@naver.com</a>으로 보내셔도 됩니다.
+          </p>
+        </div>
+
+        <div class="apply__panel">
+          <p class="apply__panel-label">School &amp; Institution Inquiry</p>
+
+          <form class="apply-form" id="inquiryForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="402ff8d5-8d6b-4a6d-a628-6f88477540e4">
+            <input type="hidden" name="subject" id="inquirySubject" value="[한국미용예술진흥협회] 학교·기관 특강 및 MOU 문의">
+            <input type="hidden" name="from_name" value="KBAPA 홈페이지 특강·MOU 문의">
+            <input type="checkbox" name="botcheck" class="apply-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="apply-row">
+              <div class="apply-field">
+                <label class="apply-label" for="orgName">기관 / 학교명 <span class="apply-req">필수</span></label>
+                <input type="text" id="orgName" name="organization" class="apply-input" placeholder="예: ○○고등학교" autocomplete="organization" required>
+                <p class="apply-error" id="err-orgName" role="alert"></p>
+              </div>
+              <div class="apply-field">
+                <label class="apply-label" for="contactPerson">담당자명 · 직위 <span class="apply-req">필수</span></label>
+                <input type="text" id="contactPerson" name="contact_person" class="apply-input" placeholder="예: 홍길동 · 진로교육부장" autocomplete="name" required>
+                <p class="apply-error" id="err-contactPerson" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="apply-field">
+              <label class="apply-label" for="contact">연락처 또는 이메일 <span class="apply-req">필수</span></label>
+              <input type="text" id="contact" name="contact" class="apply-input" placeholder="010-1234-5678 또는 school@example.com" autocomplete="email" required>
+              <p class="apply-hint">회신받으실 전화번호나 이메일 중 하나를 적어 주세요.</p>
+              <p class="apply-error" id="err-contact" role="alert"></p>
+            </div>
+
+            <div class="apply-field">
+              <label class="apply-label" for="inquiryType">문의 유형 <span class="apply-req">필수</span></label>
+              <select id="inquiryType" name="type" class="apply-select" required>
+                <option value="">선택해 주세요</option>
+                <option value="AI 뷰티특강">AI 뷰티특강</option>
+                <option value="꿈길 진로체험">꿈길 진로체험</option>
+                <option value="산학협력·MOU">산학협력·MOU</option>
+                <option value="찾아가는 미용봉사">찾아가는 미용봉사</option>
+                <option value="기타">기타</option>
+              </select>
+              <p class="apply-error" id="err-inquiryType" role="alert"></p>
+            </div>
+
+            <div class="apply-field">
+              <label class="apply-label" for="inquirySchedule">희망 일정 · 대상 / 인원 <span class="apply-opt">선택</span></label>
+              <input type="text" id="inquirySchedule" name="schedule" class="apply-input" placeholder="예: 2027년 3월 중 · 2학년 2개 반 60명">
+              <p class="apply-error" id="err-inquirySchedule" role="alert"></p>
+            </div>
+
+            <div class="apply-field">
+              <label class="apply-label" for="inquiryMessage">문의 내용 <span class="apply-req">필수</span></label>
+              <textarea id="inquiryMessage" name="message" class="apply-input apply-textarea" rows="5" placeholder="하고 싶은 수업 주제, 학교·기관 상황, 예산·일정 등 편하게 적어 주세요." required></textarea>
+              <p class="apply-error" id="err-inquiryMessage" role="alert"></p>
+            </div>
+
+            <div class="apply-consent">
+              <p class="apply-consent__title">개인정보 수집·이용 동의 <span class="apply-req">필수</span></p>
+              <div class="apply-consent__body" id="inquiryConsentText" tabindex="0">
+                <p>한국미용예술진흥협회(고유번호 141-80-21841)는 학교·기관 특강 및 MOU 문의 접수와 회신을 위해 아래와 같이 개인정보를 수집·이용합니다.</p>
+                <dl>
+                  <div><dt>수집·이용 목적</dt><dd>특강·진로체험·산학협력(MOU)·미용봉사 문의 접수 및 회신, 상담 기록 관리</dd></div>
+                  <div><dt>수집 항목</dt><dd>기관·학교명, 담당자명·직위, 연락처 또는 이메일, 희망 일정·대상, 문의 내용</dd></div>
+                  <div><dt>보유·이용 기간</dt><dd>문의 처리 완료 후 3년 (관련 법령에 별도 보존 기간이 있는 경우 해당 기간)</dd></div>
+                  <div><dt>동의 거부 권리</dt><dd>동의를 거부하실 수 있으며, 이 경우 문의 접수가 제한됩니다.</dd></div>
+                </dl>
+              </div>
+              <label class="apply-check apply-check--consent">
+                <input type="checkbox" id="inquiryConsent" name="consent" value="동의함" aria-describedby="inquiryConsentText" required>
+                <span>위 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <p class="apply-error" id="err-inquiryConsent" role="alert"></p>
+            </div>
+
+            <input type="hidden" name="submitted_at" id="inquiryDate" value="">
+
+            <div class="apply-alert" id="inquiryAlert" role="alert"></div>
+
+            <div class="apply-form__foot">
+              <button type="submit" class="btn btn--primary apply-submit" id="inquirySubmit">
+                특강 · MOU 문의 보내기
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              </button>
+              <p class="apply-form__note">보내 주신 내용은 협회 메일로 전달되어 문의 회신에만 사용합니다.</p>
+            </div>
+          </form>
+
+          <div class="apply-success" id="inquirySuccess" hidden>
+            <div class="apply-success__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M8 16.5l5.4 5.4L24 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="apply-success__label">Inquiry Received</p>
+            <h3 class="apply-success__title"><span id="inquirySuccessOrg">기관</span> 문의가 접수되었습니다</h3>
+            <p class="apply-success__desc">
+              담당자가 내용을 확인하고 적어 주신 연락처로 회신드립니다.
+              제안서·운영계획서는 <a href="#resources-school">자료실</a>에서 내려받으실 수 있습니다.
+            </p>
+            <p class="apply-success__meta">접수 일시 <span id="inquirySuccessTime"></span></p>
+            <button type="button" class="btn btn--outline btn--sm" id="inquiryAgain">다른 문의 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- JOIN FORM -->
   <section class="section" id="join">
     <div class="container">
       <div class="apply">
         <div class="apply__intro reveal">
-          <p class="eyebrow"><span class="eyebrow__num">10</span><span class="eyebrow__rule"></span>회원가입 신청</p>
+          <p class="eyebrow"><span class="eyebrow__num">12</span><span class="eyebrow__rule"></span>회원가입 신청</p>
           <h2 class="section__title">지금, 온라인으로<br><span class="serif-accent">가입 신청서</span>를 씁니다</h2>
           <p class="section__lead">
             가입비와 연회비는 없습니다. 아래 신청서를 작성해 주시면 이사회 의결을 거쳐 회원 등록을 안내드립니다.
@@ -1230,7 +1469,7 @@
     <div class="container">
       <div class="section__head section__head--split reveal">
         <div>
-          <p class="eyebrow"><span class="eyebrow__num">11</span><span class="eyebrow__rule"></span>오시는 길</p>
+          <p class="eyebrow"><span class="eyebrow__num">13</span><span class="eyebrow__rule"></span>오시는 길</p>
           <h2 class="section__title">부산 기장,<br>일광읍에서 시작합니다</h2>
         </div>
         <p class="section__lead">
@@ -1349,6 +1588,7 @@
           <span>협회</span>
           <a href="#about">협회 소개</a>
           <a href="#business">주요 사업</a>
+          <a href="#activities">활동 갤러리</a>
           <a href="#organization">조직도</a>
           <a href="#visit">오시는 길</a>
         </div>
@@ -1363,6 +1603,7 @@
           <span>참여 · 연락</span>
           <a href="#membership">회원 안내</a>
           <a href="#join">회원가입</a>
+          <a href="#inquiry">특강·MOU 문의</a>
           <a href="mailto:myljb@naver.com">myljb@naver.com</a>
           <p>부산광역시 기장군 일광읍<br>해빛6로 85-16, 2층 202호</p>
         </div>
@@ -1376,7 +1617,26 @@
   </div>
 </footer>
 
+<!-- 모바일 빠른 이동 바 (768px 이하에서만 보입니다) -->
+<nav class="quickbar" id="quickbar" aria-label="빠른 이동">
+  <a class="quickbar__btn quickbar__btn--primary" href="#inquiry">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.4h14v9.2H8.4L4.8 17v-2.4H3z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M6.6 8.4h6.8M6.6 11h4.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+    <span>특강·봉사 문의</span>
+  </a>
+  <a class="quickbar__btn" href="#join">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="7" r="2.7" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M3.8 16.2c0-2.6 2.3-4.3 5.2-4.3s5.2 1.7 5.2 4.3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path d="M15.4 6.2v4.2M13.3 8.3h4.2" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+    <span>회원가입</span>
+  </a>
+  <!-- 카카오 오픈채팅방 URL이 준비되면 아래 주석을 풀고 href만 바꾸면 세 번째 버튼이 생깁니다.
+       .quickbar가 3열이 되도록 styles.css의 grid-template-columns도 함께 고칩니다.
+  <a class="quickbar__btn" href="https://open.kakao.com/o/XXXXXXXX" target="_blank" rel="noopener">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.6c-3.7 0-6.7 2.4-6.7 5.3 0 1.8 1.1 3.4 2.9 4.4l-.7 2.6 2.9-1.5c.5.1 1 .1 1.6.1 3.7 0 6.7-2.4 6.7-5.3S13.7 3.6 10 3.6z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+    <span>오픈채팅</span>
+  </a>
+  -->
+</nav>
+
 <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
-<script src="script.js?v=20261212"></script>
+<script src="script.js?v=20261212c"></script>
 </body>
 </html>

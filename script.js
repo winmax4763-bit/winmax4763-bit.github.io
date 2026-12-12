@@ -101,7 +101,7 @@
   }
 
   /* Scroll spy for navigation */
-  var sections = ['about', 'business', 'credential', 'certifications', 'news', 'resources', 'organization', 'membership', 'faq', 'visit']
+  var sections = ['about', 'business', 'credential', 'certifications', 'news', 'activities', 'resources', 'organization', 'membership', 'faq', 'inquiry', 'join', 'visit']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
@@ -467,6 +467,226 @@
       hideAlert();
       clearErrors();
       nameInput.focus();
+    });
+  }
+})();
+
+/* 한국미용예술진흥협회 — 학교·기관 특강 · MOU 문의 폼 (Web3Forms) */
+(function () {
+  'use strict';
+
+  var form = document.getElementById('inquiryForm');
+  if (!form) return;
+
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+  var KST = 'Asia/Seoul';
+
+  var el = function (id) { return document.getElementById(id); };
+
+  var orgInput = el('orgName');
+  var personInput = el('contactPerson');
+  var contactInput = el('contact');
+  var typeSelect = el('inquiryType');
+  var scheduleInput = el('inquirySchedule');
+  var messageInput = el('inquiryMessage');
+  var consentInput = el('inquiryConsent');
+  var dateField = el('inquiryDate');
+  var honeypot = form.querySelector('input[name="botcheck"]');
+  var submitBtn = el('inquirySubmit');
+  var submitLabel = submitBtn ? submitBtn.innerHTML : '';
+  var alertBox = el('inquiryAlert');
+  var successBox = el('inquirySuccess');
+  var successOrg = el('inquirySuccessOrg');
+  var successTime = el('inquirySuccessTime');
+  var againBtn = el('inquiryAgain');
+
+  form.noValidate = true;
+
+  /* ---------- 접수 시각 (KST) ---------- */
+  var kstStamp = function () {
+    var d = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    }).format(new Date());
+    return d + ' (KST)';
+  };
+
+  /* ---------- 오류 표시 ---------- */
+  var targets = {
+    orgName: orgInput,
+    contactPerson: personInput,
+    contact: contactInput,
+    inquiryType: typeSelect,
+    inquirySchedule: scheduleInput,
+    inquiryMessage: messageInput,
+    inquiryConsent: consentInput
+  };
+  var keys = ['orgName', 'contactPerson', 'contact', 'inquiryType', 'inquirySchedule', 'inquiryMessage', 'inquiryConsent'];
+
+  function setError(key, message) {
+    var box = el('err-' + key);
+    if (box) box.textContent = message || '';
+    var target = targets[key];
+    if (target) {
+      if (message) {
+        target.setAttribute('aria-invalid', 'true');
+        target.classList.add('is-invalid');
+      } else {
+        target.removeAttribute('aria-invalid');
+        target.classList.remove('is-invalid');
+      }
+    }
+    if (key === 'inquiryConsent' && consentInput) {
+      var wrap = consentInput.closest('.apply-consent');
+      if (wrap) wrap.classList.toggle('is-invalid', !!message);
+    }
+  }
+
+  function clearErrors() {
+    keys.forEach(function (k) { setError(k, ''); });
+  }
+
+  var invalid = [];
+
+  function fail(key, message, input) {
+    setError(key, message);
+    if (input) invalid.push(input);
+  }
+
+  function validate() {
+    clearErrors();
+    invalid = [];
+
+    var org = orgInput.value.trim();
+    if (!org) {
+      fail('orgName', '기관 또는 학교명을 입력해 주세요.', orgInput);
+    } else if (org.length < 2) {
+      fail('orgName', '기관·학교명을 2자 이상 입력해 주세요.', orgInput);
+    }
+
+    var person = personInput.value.trim();
+    if (!person) {
+      fail('contactPerson', '담당자명과 직위를 입력해 주세요.', personInput);
+    } else if (person.length < 2) {
+      fail('contactPerson', '담당자명을 2자 이상 입력해 주세요.', personInput);
+    }
+
+    var contact = contactInput.value.trim();
+    if (!contact) {
+      fail('contact', '연락처 또는 이메일을 입력해 주세요.', contactInput);
+    } else {
+      var compact = contact.replace(/\s/g, '');
+      var digits = compact.replace(/[^0-9]/g, '');
+      var isEmail = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(compact);
+      var isPhone = /^[0-9+()\-.]+$/.test(compact) && digits.length >= 9 && digits.length <= 12;
+      if (!isEmail && !isPhone) {
+        fail('contact', '연락처(전화번호)나 이메일 주소 형식을 확인해 주세요. (예: 010-1234-5678, school@example.com)', contactInput);
+      }
+    }
+
+    if (!typeSelect.value) {
+      fail('inquiryType', '문의 유형을 선택해 주세요.', typeSelect);
+    }
+
+    var schedule = scheduleInput.value.trim();
+    if (schedule.length > 100) {
+      fail('inquirySchedule', '희망 일정·대상은 100자 이내로 적어 주세요.', scheduleInput);
+    }
+
+    var message = messageInput.value.trim();
+    if (!message) {
+      fail('inquiryMessage', '문의 내용을 입력해 주세요.', messageInput);
+    } else if (message.length < 5) {
+      fail('inquiryMessage', '문의 내용을 5자 이상 적어 주세요.', messageInput);
+    }
+
+    if (!consentInput.checked) {
+      fail('inquiryConsent', '개인정보 수집·이용에 동의해 주세요.', consentInput);
+    }
+
+    if (invalid.length) {
+      var first = invalid[0];
+      if (first.focus) first.focus({ preventScroll: true });
+      if (first.scrollIntoView) first.scrollIntoView({ block: 'center' });
+      return false;
+    }
+    return true;
+  }
+
+  /* ---------- 전송 ---------- */
+  function showAlert(html) {
+    if (!alertBox) return;
+    alertBox.innerHTML = html;
+    alertBox.classList.add('is-shown');
+  }
+
+  function hideAlert() {
+    if (!alertBox) return;
+    alertBox.classList.remove('is-shown');
+    alertBox.textContent = '';
+  }
+
+  function setBusy(busy) {
+    if (!submitBtn) return;
+    submitBtn.disabled = !!busy;
+    submitBtn.innerHTML = busy ? '보내는 중…' : submitLabel;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideAlert();
+    if (!validate()) return;
+
+    var org = orgInput.value.trim();
+
+    dateField.value = kstStamp();
+
+    var payload = new FormData(form);
+    if (honeypot && honeypot.checked) payload.set('botcheck', 'true');
+
+    setBusy(true);
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      body: payload,
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        return res.json().catch(function () {
+          return { success: false, message: '서버 응답을 확인하지 못했습니다.' };
+        });
+      })
+      .then(function (data) {
+        if (data && (data.success === true || data.success === 'true')) {
+          if (successOrg) successOrg.textContent = org;
+          if (successTime) successTime.textContent = dateField.value;
+          form.classList.add('is-hidden');
+          if (successBox) {
+            successBox.hidden = false;
+            successBox.scrollIntoView({ block: 'center' });
+          }
+          form.reset();
+          clearErrors();
+        } else {
+          var reason = data && data.message ? ' (' + data.message + ')' : '';
+          showAlert('문의를 접수하지 못했습니다' + reason + '. 잠시 후 다시 시도해 주시거나 <a href="mailto:myljb@naver.com">myljb@naver.com</a>으로 문의 내용을 보내 주세요. 입력하신 내용은 그대로 남아 있습니다.');
+        }
+      })
+      .catch(function () {
+        showAlert('네트워크 연결 때문에 문의를 접수하지 못했습니다. 잠시 후 다시 시도해 주시거나 <a href="mailto:myljb@naver.com">myljb@naver.com</a>으로 문의 내용을 보내 주세요. 입력하신 내용은 그대로 남아 있습니다.');
+      })
+      .then(function () {
+        setBusy(false);
+      });
+  });
+
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      if (successBox) successBox.hidden = true;
+      form.classList.remove('is-hidden');
+      hideAlert();
+      clearErrors();
+      orgInput.focus();
     });
   }
 })();
