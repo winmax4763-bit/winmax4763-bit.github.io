@@ -2417,6 +2417,9 @@ section[id] { scroll-margin-top: 92px; }
 }
 .res:hover .res__icon { color: var(--cobalt); border-color: var(--cobalt); background: var(--cobalt-050); }
 .res__icon svg { width: 14px; height: 14px; }
+.res-group--wide { margin-top: clamp(30px, 4vw, 46px); }
+.res-list--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(30px, 4vw, 60px); }
+@media (max-width: 940px) { .res-list--two { grid-template-columns: 1fr; } }
 .res-note { margin-top: clamp(26px, 3vw, 40px); font-size: 11.8px; line-height: 1.8; color: var(--body-2); word-break: keep-all; }
 
 /* ---------- FAQ ---------- */
